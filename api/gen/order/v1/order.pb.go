@@ -483,7 +483,7 @@ const file_order_v1_order_proto_rawDesc = "" +
 	"\n" +
 	"ListOrders\x12\x1b.order.v1.ListOrdersRequest\x1a\x1c.order.v1.ListOrdersResponse\x12D\n" +
 	"\vUpdateOrder\x12\x1c.order.v1.UpdateOrderRequest\x1a\x17.order.v1.OrderResponse\x12J\n" +
-	"\vDeleteOrder\x12\x1c.order.v1.DeleteOrderRequest\x1a\x1d.order.v1.DeleteOrderResponseB8Z6github.com/BwCloudWeGo/bw-cli/api/gen/order/v1;orderv1b\x06proto3"
+	"\vDeleteOrder\x12\x1c.order.v1.DeleteOrderRequest\x1a\x1d.order.v1.DeleteOrderResponseB8Z6github.com/ycf-0424/sy/api/gen/order/v1;orderv1b\x06proto3"
 
 var (
 	file_order_v1_order_proto_rawDescOnce sync.Once

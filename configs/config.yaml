@@ -48,7 +48,7 @@ mongodb:
   username: ""
   password: ""
   database: xiaolanshu
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10

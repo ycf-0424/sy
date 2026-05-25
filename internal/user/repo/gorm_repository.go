@@ -10,7 +10,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/user/model"
+	"github.com/ycf-0424/sy/internal/user/model"
 )
 
 // UserModel is the Gorm persistence model for the users table.

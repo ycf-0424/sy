@@ -10,8 +10,8 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/order/model"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+	"github.com/ycf-0424/sy/internal/order/model"
+	"github.com/ycf-0424/sy/pkg/mongox"
 )
 
 const orderMongoCollectionName = "orders"

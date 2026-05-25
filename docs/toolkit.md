@@ -1,6 +1,6 @@
 # 工具组件总览与调用流程
 
-这份文档列出当前脚手架内置的公共工具包，并按“配置 -> 初始化 -> 调用 -> 关闭或释放”的真实流程说明怎么用。业务项目通过 `bw-cli new` 生成后，这些包会直接进入新项目；其他 Go 项目也可以通过 `go get` 单独引入。
+这份文档列出当前脚手架内置的公共工具包，并按“配置 -> 初始化 -> 调用 -> 关闭或释放”的真实流程说明怎么用。业务项目通过 `sy new` 生成后，这些包会直接进入新项目；其他 Go 项目也可以通过 `go get` 单独引入。
 
 ## 1. 公共工具列表
 
@@ -22,7 +22,7 @@
 | `pkg/filex` | 文件上传校验、对象 key 生成、MinIO/OSS/Qiniu/COS 上传 | `service` 或 `handler` |
 | `pkg/alipayx` | 支付宝支付、同步回调验签、异步通知解析、退款封装 | `service` 或支付 handler |
 | `pkg/validator` | 简单通用校验函数 | DTO 或业务入参校验 |
-| `pkg/scaffold` | `bw-cli new` 项目生成逻辑 | CLI 内部 |
+| `pkg/scaffold` | `sy new` 项目生成逻辑 | CLI 内部 |
 | `pkg/observability` | 可观测性注册占位入口 | 进程启动 |
 
 ## 2. 安装和引用
@@ -30,32 +30,32 @@
 安装脚手架命令：
 
 ```bash
-go install github.com/BwCloudWeGo/bw-cli/cmd/bw-cli@latest
+go install github.com/ycf-0424/sy/cmd/sy@latest
 ```
 
 在业务项目里单独引用公共包：
 
 ```bash
-go get github.com/BwCloudWeGo/bw-cli/pkg/config
-go get github.com/BwCloudWeGo/bw-cli/pkg/logger
-go get github.com/BwCloudWeGo/bw-cli/pkg/database
-go get github.com/BwCloudWeGo/bw-cli/pkg/mongox
-go get github.com/BwCloudWeGo/bw-cli/pkg/filex
-go get github.com/BwCloudWeGo/bw-cli/pkg/alipayx
+go get github.com/ycf-0424/sy/pkg/config
+go get github.com/ycf-0424/sy/pkg/logger
+go get github.com/ycf-0424/sy/pkg/database
+go get github.com/ycf-0424/sy/pkg/mongox
+go get github.com/ycf-0424/sy/pkg/filex
+go get github.com/ycf-0424/sy/pkg/alipayx
 ```
 
 生成完整项目：
 
 ```bash
-bw-cli new test_cli \
+sy new test_cli \
   --module github.com/your-org/test_cli \
   --tidy
 ```
 
-`bw-cli new` 默认生成不带业务 demo 的干净框架；需要 user/note 演示项目时使用：
+`sy new` 默认生成不带业务 demo 的干净框架；需要 user/note 演示项目时使用：
 
 ```bash
-bw-cli demo demo_cli \
+sy demo demo_cli \
   --module github.com/your-org/demo_cli \
   --tidy
 ```
@@ -683,7 +683,7 @@ if err != nil {
 Gin handler 示例：
 
 ```go
-// import apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
+// import apperrors "github.com/ycf-0424/sy/pkg/errors"
 
 func UploadFile(uploader filex.Uploader) gin.HandlerFunc {
     return func(c *gin.Context) {
@@ -981,7 +981,7 @@ if !validator.Required(req.Email, req.Password) {
 CLI 调用：
 
 ```bash
-bw-cli new demo-app \
+sy new demo-app \
   --module github.com/your-org/demo-app \
   --tidy
 ```

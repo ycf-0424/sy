@@ -1,4 +1,4 @@
-module github.com/BwCloudWeGo/bw-cli
+module github.com/ycf-0424/sy
 
 go 1.25.0
 

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/user/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/user/model"
+	"github.com/ycf-0424/sy/internal/user/dto"
+	"github.com/ycf-0424/sy/internal/user/model"
 )
 
 // PasswordHasher hides password hashing implementation details from business use cases.

@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/order/model"
+	"github.com/ycf-0424/sy/internal/order/model"
 )
 
 // OrderModel is the Gorm persistence model for the orders table.

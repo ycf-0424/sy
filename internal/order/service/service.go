@@ -5,8 +5,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/order/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/order/model"
+	"github.com/ycf-0424/sy/internal/order/dto"
+	"github.com/ycf-0424/sy/internal/order/model"
 )
 
 // Service orchestrates order use cases.

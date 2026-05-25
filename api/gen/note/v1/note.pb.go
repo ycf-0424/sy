@@ -364,7 +364,7 @@ const file_note_v1_note_proto_rawDesc = "" +
 	"\n" +
 	"CreateNote\x12\x1a.note.v1.CreateNoteRequest\x1a\x15.note.v1.NoteResponse\x129\n" +
 	"\aGetNote\x12\x17.note.v1.GetNoteRequest\x1a\x15.note.v1.NoteResponse\x12A\n" +
-	"\vPublishNote\x12\x1b.note.v1.PublishNoteRequest\x1a\x15.note.v1.NoteResponseB6Z4github.com/BwCloudWeGo/bw-cli/api/gen/note/v1;notev1b\x06proto3"
+	"\vPublishNote\x12\x1b.note.v1.PublishNoteRequest\x1a\x15.note.v1.NoteResponseB6Z4github.com/ycf-0424/sy/api/gen/note/v1;notev1b\x06proto3"
 
 var (
 	file_note_v1_note_proto_rawDescOnce sync.Once

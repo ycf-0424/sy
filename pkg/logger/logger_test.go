@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/logger"
+	"github.com/ycf-0424/sy/pkg/logger"
 )
 
 func TestDefaultConfigRetainsLogFilesForSevenDays(t *testing.T) {

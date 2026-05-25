@@ -3,11 +3,11 @@ package handler
 import (
 	"context"
 	stderrors "errors"
-	userv1 "github.com/BwCloudWeGo/bw-cli/api/gen/user/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/user/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/user/model"
-	"github.com/BwCloudWeGo/bw-cli/internal/user/service"
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
+	userv1 "github.com/ycf-0424/sy/api/gen/user/v1"
+	"github.com/ycf-0424/sy/internal/user/dto"
+	"github.com/ycf-0424/sy/internal/user/model"
+	"github.com/ycf-0424/sy/internal/user/service"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
 	"go.uber.org/zap"
 )
 

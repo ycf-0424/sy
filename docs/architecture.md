@@ -9,8 +9,8 @@
 - Gorm 作为默认 ORM。
 - DDD 思路组织业务边界，但包名保持直观。
 - 公共能力可独立沉淀到 Git 仓库，通过 `go get` 复用。
-- 命令行工具名固定为 `bw-cli`，通过 `go install <repo>/cmd/bw-cli@latest` 安装。
-- `bw-cli new` 生成干净框架，不带业务 demo；`bw-cli demo` 生成带 user/note 的演示项目。
+- 命令行工具名固定为 `sy`，通过 `go install <repo>/cmd/sy@latest` 安装。
+- `sy new` 生成干净框架，不带业务 demo；`sy demo` 生成带 user/note 的演示项目。
 - 生成项目会重写项目文档，确保 README、usage、architecture、toolkit、mongodb 与实际目录一致。
 
 ## 总体架构
@@ -215,10 +215,10 @@ uploads/YYYY/MM/DD/<uuid>.<ext>
 后续推到 Git 仓库后可以通过：
 
 ```bash
-go get github.com/BwCloudWeGo/bw-cli/pkg/mysqlx
-go get github.com/BwCloudWeGo/bw-cli/pkg/postgresx
-go get github.com/BwCloudWeGo/bw-cli/pkg/mongox
-go get github.com/BwCloudWeGo/bw-cli/pkg/filex
+go get github.com/ycf-0424/sy/pkg/mysqlx
+go get github.com/ycf-0424/sy/pkg/postgresx
+go get github.com/ycf-0424/sy/pkg/mongox
+go get github.com/ycf-0424/sy/pkg/filex
 ```
 
 方式复用。若企业内多个项目长期共用，建议拆成独立基础库仓库。
@@ -228,7 +228,7 @@ go get github.com/BwCloudWeGo/bw-cli/pkg/filex
 推荐直接使用脚手架生成完整调用链：
 
 ```bash
-bw-cli service <service> --tidy
+sy service <service> --tidy
 ```
 
 命令会创建 proto、cmd、model、service、repo、handler、gateway request/handler/router 和服务文档。repo 层默认生成 `gorm_repository.go` 和 `mongo_repository.go`：Gorm 仓储默认启用，MongoDB 仓储已通过 `MongoCollectionName()` 和 `mongox.NewDocumentStore[T]` 接好基础 CRUD，后续可在 main 中替换注入。需要手工扩展时按以下步骤：

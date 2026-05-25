@@ -11,7 +11,7 @@ import (
 	"google.golang.org/grpc/peer"
 	"google.golang.org/grpc/status"
 
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
 )
 
 // MetadataRequestID is the metadata key used to propagate request ids over gRPC.

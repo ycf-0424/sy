@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-// InitOptions controls how bw-cli generates a new project from this scaffold.
+// InitOptions controls how sy generates a new project from this scaffold.
 type InitOptions struct {
 	SourceDir   string
 	TargetDir   string
@@ -140,7 +140,7 @@ func shouldSkip(rel string, entry os.DirEntry) bool {
 
 func removeScaffoldTooling(root string) error {
 	for _, rel := range []string{
-		filepath.Join("cmd", "bw-cli"),
+		filepath.Join("cmd", "sy"),
 		filepath.Join("pkg", "scaffold"),
 	} {
 		if err := os.RemoveAll(filepath.Join(root, rel)); err != nil {
@@ -532,7 +532,7 @@ mongodb:
   username: ""
   password: ""
   database: app
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10
@@ -745,7 +745,7 @@ watch: false
 func cleanREADME(module string) string {
 	return fmt.Sprintf(`# Go 微服务项目
 
-本项目由 `+"`bw-cli new`"+` 生成，默认是不带业务 demo 的干净框架。当前 module：
+本项目由 `+"`sy new`"+` 生成，默认是不带业务 demo 的干净框架。当前 module：
 
 `+"```text"+`
 %s
@@ -805,7 +805,7 @@ docs           # 使用和架构文档
 新增业务服务时使用脚手架命令：
 
 `+"```bash"+`
-bw-cli service order --tidy
+sy service order --tidy
 `+"```"+`
 
 命令会生成 `+"`cmd/order`"+`、`+"`api/proto/order`"+`、`+"`internal/order/model`"+`、`+"`internal/order/dto`"+`、`+"`internal/order/service/service.go`"+`、`+"`repo/gorm_repository.go`"+`、`+"`repo/mongo_repository.go`"+`、`+"`handler`"+`、gateway request/handler/router 和 `+"`docs/services/order.md`"+`。生成后的服务默认带 Create/Get/List/Update/Delete 基础 CRUD，并会把服务名、gRPC 端口和 gateway target 写入 `+"`configs/config.yaml`"+`。默认启动使用 Gorm，MongoDB 仓储已通过 `+"`mongox.NewDocumentStore[T]`"+` 预先接好。
@@ -813,7 +813,7 @@ bw-cli service order --tidy
 需要指定端口时使用：
 
 `+"```bash"+`
-bw-cli service order --port 9103 --tidy
+sy service order --port 9103 --tidy
 `+"```"+`
 
 启动后控制台会输出服务名、环境、监听地址、gRPC 地址和配置项。
@@ -831,7 +831,7 @@ DELETE /api/v1/orders/:id
 需要演示项目时请使用：
 
 `+"```bash"+`
-bw-cli demo demo-service --module github.com/acme/demo-service --tidy
+sy demo demo-service --module github.com/acme/demo-service --tidy
 `+"```"+`
 `, module)
 }
@@ -839,7 +839,7 @@ bw-cli demo demo-service --module github.com/acme/demo-service --tidy
 func cleanUsageDoc(module string) string {
 	return fmt.Sprintf(`# 使用说明
 
-当前项目是通过 `+"`bw-cli new`"+` 生成的干净框架，不包含业务 demo。
+当前项目是通过 `+"`sy new`"+` 生成的干净框架，不包含业务 demo。
 
 ## 1. 初始化
 
@@ -918,13 +918,13 @@ docs/toolkit.md
 进入项目根目录执行：
 
 `+"```bash"+`
-bw-cli service comment --tidy
+sy service comment --tidy
 `+"```"+`
 
 不传 `+"`--port`"+` 时默认端口是 `+"`9100`"+`。需要指定端口时使用：
 
 `+"```bash"+`
-bw-cli service comment --port 9103 --tidy
+sy service comment --port 9103 --tidy
 `+"```"+`
 
 生成后的服务会自动追加 `+"`configs/config.yaml`"+`：
@@ -1071,7 +1071,7 @@ pkg/validator
 func demoREADME(module string) string {
 	return fmt.Sprintf(`# Go 微服务演示项目
 
-本项目由 `+"`bw-cli demo`"+` 生成，保留 user/note 两个示例服务，用于学习 Gin + gRPC + Gorm + DDD 的完整调用链。当前 module：
+本项目由 `+"`sy demo`"+` 生成，保留 user/note 两个示例服务，用于学习 Gin + gRPC + Gorm + DDD 的完整调用链。当前 module：
 
 `+"```text"+`
 %s
@@ -1131,7 +1131,7 @@ docs           # 使用和架构文档
 func demoUsageDoc(module string) string {
 	return fmt.Sprintf(`# 使用说明
 
-当前项目由 `+"`bw-cli demo`"+` 生成，包含 user-service、note-service 和 gateway，用于演示完整微服务调用链。
+当前项目由 `+"`sy demo`"+` 生成，包含 user-service、note-service 和 gateway，用于演示完整微服务调用链。
 
 ## 1. 初始化
 
@@ -1216,7 +1216,7 @@ docs/toolkit.md
 func demoArchitectureDoc() string {
 	return `# 架构说明
 
-本项目是 bw-cli 演示工程，保留 user/note 两个示例服务。
+本项目是 sy 演示工程，保留 user/note 两个示例服务。
 
 ## 总体调用链
 
@@ -1275,7 +1275,7 @@ internal/gateway
 func generatedToolkitDoc(module string) string {
 	return fmt.Sprintf(`# 工具组件总览与调用流程
 
-当前项目由 bw-cli 生成，已移除脚手架命令源码。这里列出项目内可直接调用的公共工具包。
+当前项目由 sy 生成，已移除脚手架命令源码。这里列出项目内可直接调用的公共工具包。
 
 当前 module：
 

@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+	"github.com/ycf-0424/sy/pkg/mongox"
 )
 
 func TestDefaultConfigUsesLocalDevelopmentValues(t *testing.T) {
@@ -17,7 +17,7 @@ func TestDefaultConfigUsesLocalDevelopmentValues(t *testing.T) {
 	require.Empty(t, cfg.Username)
 	require.Empty(t, cfg.Password)
 	require.Equal(t, "xiaolanshu", cfg.Database)
-	require.Equal(t, "bw-cli", cfg.AppName)
+	require.Equal(t, "sy", cfg.AppName)
 	require.Equal(t, uint64(0), cfg.MinPoolSize)
 	require.Equal(t, uint64(100), cfg.MaxPoolSize)
 	require.Equal(t, 10*time.Second, cfg.ConnectTimeout)

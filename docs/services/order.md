@@ -3,7 +3,7 @@
 本服务由以下命令生成：
 
 ~~~bash
-bw-cli service order --port 9100
+sy service order --port 9100
 ~~~
 
 ## 目录结构
@@ -164,7 +164,7 @@ package service
 import (
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/order/model"
+	"github.com/ycf-0424/sy/internal/order/model"
 )
 
 type Service struct {

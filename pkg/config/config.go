@@ -11,17 +11,17 @@ import (
 	"github.com/go-viper/mapstructure/v2"
 	"github.com/spf13/viper"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/alipayx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/esx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/filex"
-	"github.com/BwCloudWeGo/bw-cli/pkg/kafkax"
-	"github.com/BwCloudWeGo/bw-cli/pkg/logger"
-	"github.com/BwCloudWeGo/bw-cli/pkg/middleware"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mongox"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mysqlx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/nacosx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/postgresx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/redisx"
+	"github.com/ycf-0424/sy/pkg/alipayx"
+	"github.com/ycf-0424/sy/pkg/esx"
+	"github.com/ycf-0424/sy/pkg/filex"
+	"github.com/ycf-0424/sy/pkg/kafkax"
+	"github.com/ycf-0424/sy/pkg/logger"
+	"github.com/ycf-0424/sy/pkg/middleware"
+	"github.com/ycf-0424/sy/pkg/mongox"
+	"github.com/ycf-0424/sy/pkg/mysqlx"
+	"github.com/ycf-0424/sy/pkg/nacosx"
+	"github.com/ycf-0424/sy/pkg/postgresx"
+	"github.com/ycf-0424/sy/pkg/redisx"
 )
 
 var remoteConfigLoader = nacosx.LoadConfig

@@ -11,13 +11,13 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 
-	notev1 "github.com/BwCloudWeGo/bw-cli/api/gen/note/v1"
-	notehandler "github.com/BwCloudWeGo/bw-cli/internal/note/handler"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/model"
-	noterepo "github.com/BwCloudWeGo/bw-cli/internal/note/repo"
-	noteservice "github.com/BwCloudWeGo/bw-cli/internal/note/service"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+	notev1 "github.com/ycf-0424/sy/api/gen/note/v1"
+	notehandler "github.com/ycf-0424/sy/internal/note/handler"
+	"github.com/ycf-0424/sy/internal/note/model"
+	noterepo "github.com/ycf-0424/sy/internal/note/repo"
+	noteservice "github.com/ycf-0424/sy/internal/note/service"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/mongox"
 )
 
 func TestPublishNoteWritesSubmittedNoteToConfiguredMongoDB(t *testing.T) {

@@ -7,7 +7,7 @@ export PROTOC
 export PROTO_PATH
 export PROTO_OUT
 
-.PHONY: proto test tidy run-gateway run-user run-note run-cli install-cli install-bw-cli tools run-order
+.PHONY: proto test tidy run-gateway run-user run-note run-cli install-cli install-sy tools run-order
 
 tools:
 	$(GO) install google.golang.org/protobuf/cmd/protoc-gen-go@latest
@@ -32,12 +32,12 @@ run-gateway:
 	$(GO) run ./cmd/gateway
 
 run-cli:
-	$(GO) run ./cmd/bw-cli
+	$(GO) run ./cmd/sy
 
 install-cli:
-	$(GO) install ./cmd/bw-cli
+	$(GO) install ./cmd/sy
 
-install-bw-cli: install-cli
+install-sy: install-cli
 
 run-order:
 	$(GO) run ./cmd/order

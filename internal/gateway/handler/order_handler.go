@@ -4,10 +4,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	orderv1 "github.com/BwCloudWeGo/bw-cli/api/gen/order/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/request"
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
-	"github.com/BwCloudWeGo/bw-cli/pkg/httpx"
+	orderv1 "github.com/ycf-0424/sy/api/gen/order/v1"
+	"github.com/ycf-0424/sy/internal/gateway/request"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
+	"github.com/ycf-0424/sy/pkg/httpx"
 )
 
 // OrderHandler adapts order HTTP endpoints to the generated gRPC client.

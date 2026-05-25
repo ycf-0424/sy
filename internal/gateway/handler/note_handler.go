@@ -4,10 +4,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	notev1 "github.com/BwCloudWeGo/bw-cli/api/gen/note/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/request"
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
-	"github.com/BwCloudWeGo/bw-cli/pkg/httpx"
+	notev1 "github.com/ycf-0424/sy/api/gen/note/v1"
+	"github.com/ycf-0424/sy/internal/gateway/request"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
+	"github.com/ycf-0424/sy/pkg/httpx"
 )
 
 // NoteHandler adapts note HTTP endpoints to the internal note gRPC client.

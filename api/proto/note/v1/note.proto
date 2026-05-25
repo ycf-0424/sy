@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package note.v1;
 
-option go_package = "github.com/BwCloudWeGo/bw-cli/api/gen/note/v1;notev1";
+option go_package = "github.com/ycf-0424/sy/api/gen/note/v1;notev1";
 
 service NoteService {
   rpc CreateNote(CreateNoteRequest) returns (NoteResponse);

@@ -8,11 +8,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/scaffold"
+	"github.com/ycf-0424/sy/pkg/scaffold"
 )
 
 const (
-	defaultRepoURL = "https://github.com/BwCloudWeGo/bw-cli.git"
+	defaultRepoURL = "https://github.com/ycf-0424/sy.git"
 	defaultBranch  = "main"
 )
 
@@ -156,8 +156,8 @@ func splitTargetArg(args []string) (string, []string) {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "usage:")
-	fmt.Fprintln(os.Stderr, "  bw-cli new <target-dir> --module github.com/acme/demo [--tidy]")
-	fmt.Fprintln(os.Stderr, "  bw-cli demo <target-dir> --module github.com/acme/demo [--tidy]")
-	fmt.Fprintln(os.Stderr, "  bw-cli new <target-dir> --module github.com/acme/demo --source . [--tidy]")
-	fmt.Fprintln(os.Stderr, "  bw-cli service <service-name> [--dir .] [--port 9100] [--tidy]")
+	fmt.Fprintln(os.Stderr, "  sy new <target-dir> --module github.com/acme/demo [--tidy]")
+	fmt.Fprintln(os.Stderr, "  sy demo <target-dir> --module github.com/acme/demo [--tidy]")
+	fmt.Fprintln(os.Stderr, "  sy new <target-dir> --module github.com/acme/demo --source . [--tidy]")
+	fmt.Fprintln(os.Stderr, "  sy service <service-name> [--dir .] [--port 9100] [--tidy]")
 }

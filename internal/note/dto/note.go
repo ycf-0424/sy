@@ -1,6 +1,6 @@
 package dto
 
-import "github.com/BwCloudWeGo/bw-cli/internal/note/model"
+import "github.com/ycf-0424/sy/internal/note/model"
 
 // NoteDTO 是 note 用例层返回给 handler 的数据结构。
 // 它不带 gRPC、HTTP 或 MongoDB tag，避免外部协议和数据库细节泄漏到 service。

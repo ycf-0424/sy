@@ -8,8 +8,8 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/mongox"
 )
 
 const noteMongoExampleCollection = "note_mongodb_examples"

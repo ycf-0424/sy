@@ -4,11 +4,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	userv1 "github.com/BwCloudWeGo/bw-cli/api/gen/user/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/request"
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
-	"github.com/BwCloudWeGo/bw-cli/pkg/httpx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/middleware"
+	userv1 "github.com/ycf-0424/sy/api/gen/user/v1"
+	"github.com/ycf-0424/sy/internal/gateway/request"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
+	"github.com/ycf-0424/sy/pkg/httpx"
+	"github.com/ycf-0424/sy/pkg/middleware"
 )
 
 // UserHandler adapts user HTTP endpoints to the internal user gRPC client.

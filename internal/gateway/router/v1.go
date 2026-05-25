@@ -4,9 +4,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/client"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/handler"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
+	"github.com/ycf-0424/sy/internal/gateway/client"
+	"github.com/ycf-0424/sy/internal/gateway/handler"
+	"github.com/ycf-0424/sy/pkg/config"
 )
 
 // registerAPIRoutes creates the /api/v1 route namespace before delegating by business module.

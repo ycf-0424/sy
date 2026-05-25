@@ -258,7 +258,7 @@ const file_user_v1_user_proto_rawDesc = "" +
 	"\vUserService\x12;\n" +
 	"\bRegister\x12\x18.user.v1.RegisterRequest\x1a\x15.user.v1.UserResponse\x125\n" +
 	"\x05Login\x12\x15.user.v1.LoginRequest\x1a\x15.user.v1.UserResponse\x129\n" +
-	"\aGetUser\x12\x17.user.v1.GetUserRequest\x1a\x15.user.v1.UserResponseB6Z4github.com/BwCloudWeGo/bw-cli/api/gen/user/v1;userv1b\x06proto3"
+	"\aGetUser\x12\x17.user.v1.GetUserRequest\x1a\x15.user.v1.UserResponseB6Z4github.com/ycf-0424/sy/api/gen/user/v1;userv1b\x06proto3"
 
 var (
 	file_user_v1_user_proto_rawDescOnce sync.Once

@@ -7,10 +7,10 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	notev1 "github.com/BwCloudWeGo/bw-cli/api/gen/note/v1"
-	orderv1 "github.com/BwCloudWeGo/bw-cli/api/gen/order/v1"
-	userv1 "github.com/BwCloudWeGo/bw-cli/api/gen/user/v1"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
+	notev1 "github.com/ycf-0424/sy/api/gen/note/v1"
+	orderv1 "github.com/ycf-0424/sy/api/gen/order/v1"
+	userv1 "github.com/ycf-0424/sy/api/gen/user/v1"
+	"github.com/ycf-0424/sy/pkg/config"
 )
 
 // Clients groups all gRPC clients used by the HTTP gateway.

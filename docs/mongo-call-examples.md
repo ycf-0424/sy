@@ -43,7 +43,7 @@ mongodb:
   username: ""
   password: ""
   database: xiaolanshu
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10
@@ -280,7 +280,7 @@ func (r *MongoRepository) FindByID(ctx context.Context, id string) (*model.Note,
 
 ## 6. 示例二：order 服务改成 MongoDB CRUD
 
-通过 `bw-cli service order --tidy` 生成的服务默认是 Gorm 仓储。如果某个服务更适合文档存储，可以保留 `model.Repository` 接口不变，只新增一个 MongoDB 仓储实现。
+通过 `sy service order --tidy` 生成的服务默认是 Gorm 仓储。如果某个服务更适合文档存储，可以保留 `model.Repository` 接口不变，只新增一个 MongoDB 仓储实现。
 
 ### 6.1 保持 model 接口不变
 
@@ -312,8 +312,8 @@ import (
     "go.mongodb.org/mongo-driver/v2/mongo/options"
     "go.uber.org/zap"
 
-    "github.com/BwCloudWeGo/bw-cli/internal/order/model"
-    "github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+    "github.com/ycf-0424/sy/internal/order/model"
+    "github.com/ycf-0424/sy/pkg/mongox"
 )
 
 const orderCollectionName = "orders"

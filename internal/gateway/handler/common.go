@@ -6,8 +6,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/metadata"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/grpcx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/httpx"
+	"github.com/ycf-0424/sy/pkg/grpcx"
+	"github.com/ycf-0424/sy/pkg/httpx"
 )
 
 // outgoingContext forwards gateway metadata such as request id to downstream gRPC calls.

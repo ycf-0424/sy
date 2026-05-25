@@ -6,9 +6,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/note/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/model"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/service"
+	"github.com/ycf-0424/sy/internal/note/dto"
+	"github.com/ycf-0424/sy/internal/note/model"
+	"github.com/ycf-0424/sy/internal/note/service"
 )
 
 type memoryNoteRepo struct {

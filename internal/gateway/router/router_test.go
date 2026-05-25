@@ -13,12 +13,12 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 
-	notev1 "github.com/BwCloudWeGo/bw-cli/api/gen/note/v1"
-	userv1 "github.com/BwCloudWeGo/bw-cli/api/gen/user/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/client"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/router"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/middleware"
+	notev1 "github.com/ycf-0424/sy/api/gen/note/v1"
+	userv1 "github.com/ycf-0424/sy/api/gen/user/v1"
+	"github.com/ycf-0424/sy/internal/gateway/client"
+	"github.com/ycf-0424/sy/internal/gateway/router"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/middleware"
 )
 
 func TestRouterUsesConfiguredCORSAndVersionedBusinessRoutes(t *testing.T) {

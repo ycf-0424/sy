@@ -3,7 +3,7 @@ package dto
 import (
 	"time"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/order/model"
+	"github.com/ycf-0424/sy/internal/order/model"
 )
 
 // OrderDTO 是 order 用例层返回给 handler 的数据结构。

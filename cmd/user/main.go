@@ -11,14 +11,14 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 
-	userv1 "github.com/BwCloudWeGo/bw-cli/api/gen/user/v1"
-	userhandler "github.com/BwCloudWeGo/bw-cli/internal/user/handler"
-	userrepo "github.com/BwCloudWeGo/bw-cli/internal/user/repo"
-	userservice "github.com/BwCloudWeGo/bw-cli/internal/user/service"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/database"
-	"github.com/BwCloudWeGo/bw-cli/pkg/grpcx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/logger"
+	userv1 "github.com/ycf-0424/sy/api/gen/user/v1"
+	userhandler "github.com/ycf-0424/sy/internal/user/handler"
+	userrepo "github.com/ycf-0424/sy/internal/user/repo"
+	userservice "github.com/ycf-0424/sy/internal/user/service"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/database"
+	"github.com/ycf-0424/sy/pkg/grpcx"
+	"github.com/ycf-0424/sy/pkg/logger"
 )
 
 func main() {

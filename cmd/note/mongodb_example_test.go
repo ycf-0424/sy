@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
+	"github.com/ycf-0424/sy/pkg/config"
 )
 
 func TestRunMongoDocumentStoreExampleUsesCurrentConfig(t *testing.T) {

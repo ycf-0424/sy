@@ -31,7 +31,7 @@ func DefaultConfig() Config {
 		Username:               "",
 		Password:               "",
 		Database:               "xiaolanshu",
-		AppName:                "bw-cli",
+		AppName:                "sy",
 		MinPoolSize:            0,
 		MaxPoolSize:            100,
 		ConnectTimeout:         10 * time.Second,

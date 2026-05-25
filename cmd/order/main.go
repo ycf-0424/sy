@@ -12,14 +12,14 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 
-	orderv1 "github.com/BwCloudWeGo/bw-cli/api/gen/order/v1"
-	orderhandler "github.com/BwCloudWeGo/bw-cli/internal/order/handler"
-	orderrepo "github.com/BwCloudWeGo/bw-cli/internal/order/repo"
-	orderservice "github.com/BwCloudWeGo/bw-cli/internal/order/service"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/database"
-	"github.com/BwCloudWeGo/bw-cli/pkg/grpcx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/logger"
+	orderv1 "github.com/ycf-0424/sy/api/gen/order/v1"
+	orderhandler "github.com/ycf-0424/sy/internal/order/handler"
+	orderrepo "github.com/ycf-0424/sy/internal/order/repo"
+	orderservice "github.com/ycf-0424/sy/internal/order/service"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/database"
+	"github.com/ycf-0424/sy/pkg/grpcx"
+	"github.com/ycf-0424/sy/pkg/logger"
 )
 
 const serviceName = "order-service"

@@ -2,10 +2,10 @@
 
 ## 目标
 
-升级 `bw-cli service`，让用户在项目已经配置数据库的前提下，可以指定表名并自动生成完整服务结构：
+升级 `sy service`，让用户在项目已经配置数据库的前提下，可以指定表名并自动生成完整服务结构：
 
 ```bash
-bw-cli service goods --table goods --tidy
+sy service goods --table goods --tidy
 ```
 
 命令读取项目根目录的 `configs/config.yaml`，根据 `database.driver` 当前值自动选择 SQLite、MySQL 或 PostgreSQL 连接方式，读取指定表的真实字段，再生成 proto、model、dto、service、repo、handler、gateway 路由和服务文档。用户不传 `--table` 时保持现有默认 `Name/Description` 示例生成逻辑。
@@ -22,7 +22,7 @@ bw-cli service goods --table goods --tidy
 新增参数：
 
 ```bash
-bw-cli service <service-name> --table <table-name> [--schema <schema>] [--port 9100] [--tidy]
+sy service <service-name> --table <table-name> [--schema <schema>] [--port 9100] [--tidy]
 ```
 
 参数说明：
@@ -35,7 +35,7 @@ bw-cli service <service-name> --table <table-name> [--schema <schema>] [--port 9
 | `--skip-proto` | 跳过 proto 生成 | false |
 | `--tidy` | 生成后执行 `go mod tidy` | false |
 
-配置文件路径固定为项目根目录的 `configs/config.yaml`。`bw-cli service` 已经通过 `--dir` 确定项目根目录，因此不再提供 `--config` 参数，避免用户每次生成服务时重复指定固定路径。
+配置文件路径固定为项目根目录的 `configs/config.yaml`。`sy service` 已经通过 `--dir` 确定项目根目录，因此不再提供 `--config` 参数，避免用户每次生成服务时重复指定固定路径。
 
 ## 数据源选择
 
@@ -209,7 +209,7 @@ handler -> service -> model.Repository -> repo -> database/mongox
 集成验证：
 
 - 使用临时 SQLite 数据库创建 `goods` 表。
-- 执行 `bw-cli service goods --table goods --skip-proto`。
+- 执行 `sy service goods --table goods --skip-proto`。
 - 在生成项目中执行 `go test ./internal/goods/...`。
 
 ## 文档更新

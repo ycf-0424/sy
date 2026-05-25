@@ -10,9 +10,9 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mysqlx"
-	"github.com/BwCloudWeGo/bw-cli/pkg/postgresx"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/mysqlx"
+	"github.com/ycf-0424/sy/pkg/postgresx"
 )
 
 // Open creates a Gorm database connection from the service configuration.

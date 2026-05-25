@@ -1,13 +1,13 @@
-# bw-cli Go 微服务脚手架
+# sy Go 微服务脚手架
 
-`bw-cli` 是一套面向企业项目的 Go 微服务脚手架，默认使用 Gin + gRPC + Gorm，按 DDD 思路组织代码，同时保持包名简单直观。`bw-cli new` 默认生成不带业务 demo 的干净框架；如果需要演示项目，可以使用 `bw-cli demo` 生成带 `user-service` 和 `note-service` 的示例工程。
+`sy` 是一套面向企业项目的 Go 微服务脚手架，默认使用 Gin + gRPC + Gorm，按 DDD 思路组织代码，同时保持包名简单直观。`sy new` 默认生成不带业务 demo 的干净框架；如果需要演示项目，可以使用 `sy demo` 生成带 `user-service` 和 `note-service` 的示例工程。
 
 ## 1. 你可以用它做什么
 
 - 快速生成 Gin + gRPC 微服务项目。
-- `bw-cli new <项目名> --module <module>` 一条命令生成干净框架。
-- `bw-cli demo <项目名> --module <module>` 单独生成带示例业务的演示项目。
-- `bw-cli service <服务名> --tidy` 在现有项目中生成可启动的基础 CRUD 服务。
+- `sy new <项目名> --module <module>` 一条命令生成干净框架。
+- `sy demo <项目名> --module <module>` 单独生成带示例业务的演示项目。
+- `sy service <服务名> --tidy` 在现有项目中生成可启动的基础 CRUD 服务。
 - 使用清晰的 DDD 分层：`model`、`service`、`repo`、`handler`。
 - 默认支持 Gorm，并内置 SQLite、MySQL、PostgreSQL。
 - 内置 MongoDB、Redis、Elasticsearch、Kafka 客户端封装。
@@ -42,7 +42,7 @@ Make      macOS/Linux 默认可用
 brew install protobuf
 ```
 
-如果 `bw-cli` 安装后提示 `command not found`，检查 Go bin 目录：
+如果 `sy` 安装后提示 `command not found`，检查 Go bin 目录：
 
 ```bash
 go env GOPATH
@@ -56,13 +56,13 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 
 ## 3. 方式一：拉取脚手架后直接本地运行
 
-这个方式适合第一次体验脚手架，或者你要参与维护 `bw-cli` 本身。
+这个方式适合第一次体验脚手架，或者你要参与维护 `sy` 本身。
 
 ### 3.1 克隆仓库
 
 ```bash
-git clone https://github.com/BwCloudWeGo/bw-cli.git
-cd bw-cli
+git clone https://github.com/ycf-0424/sy.git
+cd sy
 ```
 
 ### 3.2 安装 proto 插件
@@ -168,31 +168,31 @@ curl -X POST http://localhost:8080/api/v1/notes \
 curl -X POST http://localhost:8080/api/v1/notes/<note_id>/publish
 ```
 
-## 4. 方式二：安装 bw-cli 并生成新项目
+## 4. 方式二：安装 sy 并生成新项目
 
-这个方式适合业务项目使用。你只需要安装一次 `bw-cli`，后续可以随时生成新项目。
+这个方式适合业务项目使用。你只需要安装一次 `sy`，后续可以随时生成新项目。
 
 ### 4.1 通过远程仓库安装
 
 ```bash
-go install github.com/BwCloudWeGo/bw-cli/cmd/bw-cli@latest
+go install github.com/ycf-0424/sy/cmd/sy@latest
 ```
 
 验证命令是否可用：
 
 ```bash
-bw-cli new -h
+sy new -h
 ```
 
 ### 4.2 生成干净业务项目
 
 ```bash
-bw-cli new my-service \
+sy new my-service \
   --module github.com/acme/my-service \
   --tidy
 ```
 
-`bw-cli new` 默认从 `https://github.com/BwCloudWeGo/bw-cli.git` 的 `main` 分支拉取脚手架，并自动清理 demo 代码。日常使用只需要指定项目目录和 module。
+`sy new` 默认从 `https://github.com/ycf-0424/sy.git` 的 `main` 分支拉取脚手架，并自动清理 demo 代码。日常使用只需要指定项目目录和 module。
 
 参数说明：
 
@@ -242,7 +242,7 @@ curl http://localhost:8080/healthz
 如果想先看完整 user/note 示例，用 `demo` 命令：
 
 ```bash
-bw-cli demo demo-service \
+sy demo demo-service \
   --module github.com/acme/demo-service \
   --tidy
 ```
@@ -254,11 +254,11 @@ bw-cli demo demo-service \
 如果你正在修改脚手架本身，可以直接用本地源码生成项目：
 
 ```bash
-git clone https://github.com/BwCloudWeGo/bw-cli.git
-cd bw-cli
-go install ./cmd/bw-cli
+git clone https://github.com/ycf-0424/sy.git
+cd sy
+go install ./cmd/sy
 
-bw-cli new ../my-service \
+sy new ../my-service \
   --module github.com/acme/my-service \
   --source . \
   --tidy
@@ -267,7 +267,7 @@ bw-cli new ../my-service \
 如果要从本地源码生成带示例业务的演示项目：
 
 ```bash
-bw-cli demo ../demo-service \
+sy demo ../demo-service \
   --module github.com/acme/demo-service \
   --source . \
   --tidy
@@ -275,9 +275,9 @@ bw-cli demo ../demo-service \
 
 这适合调试模板变更，不需要每次都先推送到远程仓库。
 
-### 4.5 bw-cli 生成时做了什么
+### 4.5 sy 生成时做了什么
 
-`bw-cli new` 会执行这些动作：
+`sy new` 会执行这些动作：
 
 1. 默认从官方仓库克隆脚手架；如果传了 `--source`，则复制本地脚手架。
 2. 跳过 `.git`、`.idea`、`logs`、`data`、`tmp` 等运行时目录。
@@ -303,7 +303,7 @@ make test
 进入已生成的项目根目录，直接执行：
 
 ```bash
-bw-cli service order --tidy
+sy service order --tidy
 ```
 
 这条命令会自动读取当前项目的 `go.mod`，并生成一整套可编译、可启动、带基础 CRUD 的服务代码，同时把服务配置追加到 `configs/config.yaml`：
@@ -331,7 +331,7 @@ make run-order
 默认 gRPC 端口是 `9100`。如果需要指定端口，可以在生成时传 `--port`：
 
 ```bash
-bw-cli service order --port 9103 --tidy
+sy service order --port 9103 --tidy
 ```
 
 命令会把服务配置写入 `configs/config.yaml`：
@@ -396,7 +396,7 @@ make run-order
 
 ## 6. 项目目录说明
 
-下面是脚手架仓库源码目录。通过 `bw-cli new` 生成的干净项目会移除 `cmd/bw-cli`、`cmd/user`、`cmd/note`、`internal/user`、`internal/note` 和示例 proto；通过 `bw-cli demo` 生成的演示项目会保留 user/note 示例。
+下面是脚手架仓库源码目录。通过 `sy new` 生成的干净项目会移除 `cmd/sy`、`cmd/user`、`cmd/note`、`internal/user`、`internal/note` 和示例 proto；通过 `sy demo` 生成的演示项目会保留 user/note 示例。
 
 核心目录：
 
@@ -406,7 +406,7 @@ make run-order
 │   ├── proto        # proto 源文件
 │   └── gen          # protoc 生成的 Go 代码
 ├── cmd
-│   ├── bw-cli       # 脚手架命令入口
+│   ├── sy       # 脚手架命令入口
 │   ├── gateway      # HTTP 网关进程
 │   ├── user         # user-service 进程
 │   └── note         # note-service 进程
@@ -458,18 +458,18 @@ repo -> model
 
 ### 6.1 C4 架构图说明
 
-README 使用 C4 模型描述架构，便于从“系统边界 -> 运行容器 -> 服务内部组件”逐层理解。图中的 `bw-cli` 是脚手架命令本身，`Generated Project` 是通过 `bw-cli new` 或 `bw-cli demo` 生成的业务工程。
+README 使用 C4 模型描述架构，便于从“系统边界 -> 运行容器 -> 服务内部组件”逐层理解。图中的 `sy` 是脚手架命令本身，`Generated Project` 是通过 `sy new` 或 `sy demo` 生成的业务工程。
 
 #### Level 1：系统上下文
 
 ```mermaid
 C4Context
-  title System Context - bw-cli Go Microservice Scaffold
+  title System Context - sy Go Microservice Scaffold
 
   Person(developer, "开发者/业务团队", "使用脚手架生成、扩展和维护 Go 微服务项目")
   Person_Ext(apiClient, "外部客户端", "Web、App、第三方系统或测试工具")
 
-  System(cli, "bw-cli", "用于生成干净项目、演示项目和新业务服务的 Go CLI")
+  System(cli, "sy", "用于生成干净项目、演示项目和新业务服务的 Go CLI")
   System(project, "Generated Project", "Gin + gRPC + Gorm 微服务工程，承载业务 API 和公共基础能力")
   System_Ext(gitRepo, "Git Repository", "脚手架源码仓库和业务项目仓库")
 
@@ -539,7 +539,7 @@ C4Component
 
 这三张图对应开发时的三个判断：
 
-- 看系统边界时，先看 Level 1，确认 `bw-cli`、生成项目、外部调用方和 Git 仓库的关系。
+- 看系统边界时，先看 Level 1，确认 `sy`、生成项目、外部调用方和 Git 仓库的关系。
 - 看运行时调用链时，看 Level 2，确认 gateway、gRPC 服务和各类数据源之间的依赖。
 - 写具体业务代码时，看 Level 3，确认入参、业务流程、DTO、领域模型和数据库实现分别放在哪一层。
 
@@ -557,7 +557,7 @@ Windows 仍需要安装 GNU Make；如果没有 `make`，可以直接执行等�
 | `make run-user` | 启动 user-service |
 | `make run-note` | 启动 note-service |
 | `make run-gateway` | 启动 HTTP gateway |
-| `make install-cli` | 本地安装 `bw-cli` |
+| `make install-cli` | 本地安装 `sy` |
 
 ## 8. 配置说明
 
@@ -625,7 +625,7 @@ mongodb:
   username: ""
   password: ""
   database: xiaolanshu
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10
@@ -715,15 +715,15 @@ result, err := uploader.Upload(ctx, filex.UploadRequest{
 这些包可以在其他项目中通过 `go get` 引入：
 
 ```bash
-go get github.com/BwCloudWeGo/bw-cli/pkg/logger
-go get github.com/BwCloudWeGo/bw-cli/pkg/mysqlx
-go get github.com/BwCloudWeGo/bw-cli/pkg/postgresx
-go get github.com/BwCloudWeGo/bw-cli/pkg/mongox
-go get github.com/BwCloudWeGo/bw-cli/pkg/redisx
-go get github.com/BwCloudWeGo/bw-cli/pkg/esx
-go get github.com/BwCloudWeGo/bw-cli/pkg/kafkax
-go get github.com/BwCloudWeGo/bw-cli/pkg/middleware
-go get github.com/BwCloudWeGo/bw-cli/pkg/filex
+go get github.com/ycf-0424/sy/pkg/logger
+go get github.com/ycf-0424/sy/pkg/mysqlx
+go get github.com/ycf-0424/sy/pkg/postgresx
+go get github.com/ycf-0424/sy/pkg/mongox
+go get github.com/ycf-0424/sy/pkg/redisx
+go get github.com/ycf-0424/sy/pkg/esx
+go get github.com/ycf-0424/sy/pkg/kafkax
+go get github.com/ycf-0424/sy/pkg/middleware
+go get github.com/ycf-0424/sy/pkg/filex
 ```
 
 包说明：
@@ -747,7 +747,7 @@ go get github.com/BwCloudWeGo/bw-cli/pkg/filex
 
 ## 11. 常见问题
 
-### 11.1 bw-cli: command not found
+### 11.1 sy: command not found
 
 确认 Go bin 目录在 `PATH` 中：
 
@@ -777,7 +777,7 @@ make proto
 make proto
 ```
 
-原因是 `bw-cli` 会跳过 `*.pb.go` 的直接字符串替换，避免破坏 protobuf 原始描述符。`make proto` 会根据新的 `.proto go_package` 重新生成代码。
+原因是 `sy` 会跳过 `*.pb.go` 的直接字符串替换，避免破坏 protobuf 原始描述符。`make proto` 会根据新的 `.proto go_package` 重新生成代码。
 
 ### 11.4 端口被占用
 
@@ -795,6 +795,6 @@ make proto
 ## 12. 更多文档
 
 - [架构说明](docs/architecture.md)：分层、路由、公共包和扩展方式。
-- [详细使用说明](docs/usage.md)：发布 `bw-cli`、安装命令、生成项目、初始化依赖、配置服务、启动验证和扩展业务。
+- [详细使用说明](docs/usage.md)：发布 `sy`、安装命令、生成项目、初始化依赖、配置服务、启动验证和扩展业务。
 - [工具组件总览与调用流程](docs/toolkit.md)：配置、日志、中间件、数据库、MongoDB、Redis、ES、Kafka、文件上传等公共工具的调用方式。
 - [MongoDB 调用示例全流程](docs/mongo-call-examples.md)：配置、初始化、repo 封装、note/order/audit 多服务调用示例和测试方式。

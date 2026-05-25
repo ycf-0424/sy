@@ -6,11 +6,11 @@ import (
 
 	"go.uber.org/zap"
 
-	orderv1 "github.com/BwCloudWeGo/bw-cli/api/gen/order/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/order/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/order/model"
-	"github.com/BwCloudWeGo/bw-cli/internal/order/service"
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
+	orderv1 "github.com/ycf-0424/sy/api/gen/order/v1"
+	"github.com/ycf-0424/sy/internal/order/dto"
+	"github.com/ycf-0424/sy/internal/order/model"
+	"github.com/ycf-0424/sy/internal/order/service"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
 )
 
 // Server adapts order gRPC requests to service use cases.

@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/note/model"
+	"github.com/ycf-0424/sy/internal/note/model"
 )
 
 // NoteModel is the Gorm persistence model for the notes table.

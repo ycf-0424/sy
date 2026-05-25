@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
 )
 
 // Response is the unified JSON envelope returned by gateway handlers.

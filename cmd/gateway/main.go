@@ -12,11 +12,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/client"
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/router"
-	"github.com/BwCloudWeGo/bw-cli/pkg/config"
-	"github.com/BwCloudWeGo/bw-cli/pkg/logger"
-	"github.com/BwCloudWeGo/bw-cli/pkg/observability"
+	"github.com/ycf-0424/sy/internal/gateway/client"
+	"github.com/ycf-0424/sy/internal/gateway/router"
+	"github.com/ycf-0424/sy/pkg/config"
+	"github.com/ycf-0424/sy/pkg/logger"
+	"github.com/ycf-0424/sy/pkg/observability"
 )
 
 func main() {

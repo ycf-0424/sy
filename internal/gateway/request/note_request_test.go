@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/request"
+	"github.com/ycf-0424/sy/internal/gateway/request"
 )
 
 func TestNoteRequestsAreDeclaredOutsideHandlers(t *testing.T) {

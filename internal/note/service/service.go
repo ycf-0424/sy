@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/note/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/model"
+	"github.com/ycf-0424/sy/internal/note/dto"
+	"github.com/ycf-0424/sy/internal/note/model"
 )
 
 // Service 只负责编排 note 用例流程，不直接处理协议对象和数据库细节。

@@ -1,6 +1,6 @@
 # 使用说明
 
-这份文档按真实使用流程写：先准备脚手架仓库，再安装 `bw-cli`，然后生成干净项目、初始化依赖、启动服务、修改配置、扩展业务。需要 user/note 示例时，使用单独的 `bw-cli demo` 命令。
+这份文档按真实使用流程写：先准备脚手架仓库，再安装 `sy`，然后生成干净项目、初始化依赖、启动服务、修改配置、扩展业务。需要 user/note 示例时，使用单独的 `sy demo` 命令。
 
 ## 1. 准备环境
 
@@ -55,7 +55,7 @@ Windows 仍需要安装 GNU Make；如果没有 `make`，可以直接执行等�
 所有 package 测试通过，无 FAIL
 ```
 
-## 2. 作为脚手架维护者：发布 bw-cli
+## 2. 作为脚手架维护者：发布 sy
 
 如果你要把这个脚手架放到 Git 仓库里给团队使用，先做这几步。
 
@@ -66,7 +66,7 @@ Windows 仍需要安装 GNU Make；如果没有 `make`，可以直接执行等�
 示例：
 
 ```go
-module github.com/BwCloudWeGo/bw-cli
+module github.com/ycf-0424/sy
 ```
 
 不要使用本地临时 module 名称，否则远程安装会失败。
@@ -76,61 +76,61 @@ module github.com/BwCloudWeGo/bw-cli
 ```bash
 git init
 git add .
-git commit -m "init bw-cli scaffold"
-git remote add origin https://github.com/BwCloudWeGo/bw-cli.git
+git commit -m "init sy scaffold"
+git remote add origin https://github.com/ycf-0424/sy.git
 git push -u origin main
 ```
 
-`bw-cli new` 默认使用官方仓库的 `main` 分支；企业内部 fork 时仍可以通过 `--repo` 和 `--branch` 覆盖。
+`sy new` 默认使用官方仓库的 `main` 分支；企业内部 fork 时仍可以通过 `--repo` 和 `--branch` 覆盖。
 
 ### 2.3 验证远程安装命令
 
 在任意目录执行：
 
 ```bash
-go install github.com/BwCloudWeGo/bw-cli/cmd/bw-cli@latest
+go install github.com/ycf-0424/sy/cmd/sy@latest
 ```
 
 确认命令已安装：
 
 ```bash
-bw-cli new -h
+sy new -h
 ```
 
 能看到 `new` 命令参数说明即可。
 
-## 3. 作为脚手架使用者：安装 bw-cli
+## 3. 作为脚手架使用者：安装 sy
 
 推荐方式是 `go install`。
 
 ```bash
-go install github.com/BwCloudWeGo/bw-cli/cmd/bw-cli@latest
+go install github.com/ycf-0424/sy/cmd/sy@latest
 ```
 
 确认安装：
 
 ```bash
-bw-cli new -h
+sy new -h
 ```
 
 如果是引用公共基础包，使用 `go get` 添加依赖：
 
 ```bash
-go get github.com/BwCloudWeGo/bw-cli/pkg/logger
-go get github.com/BwCloudWeGo/bw-cli/pkg/mysqlx
-go get github.com/BwCloudWeGo/bw-cli/pkg/postgresx
-go get github.com/BwCloudWeGo/bw-cli/pkg/mongox
-go get github.com/BwCloudWeGo/bw-cli/pkg/filex
+go get github.com/ycf-0424/sy/pkg/logger
+go get github.com/ycf-0424/sy/pkg/mysqlx
+go get github.com/ycf-0424/sy/pkg/postgresx
+go get github.com/ycf-0424/sy/pkg/mongox
+go get github.com/ycf-0424/sy/pkg/filex
 ```
 
 Go 1.17+ 推荐 `go install ...@latest` 安装命令行工具，`go get` 用来添加库依赖。
 
 ## 4. 生成新项目
 
-`bw-cli` 支持两种模板模式：
+`sy` 支持两种模板模式：
 
-- `bw-cli new`：生成干净框架，不带 user/note demo。
-- `bw-cli demo`：生成演示项目，保留 user/note demo，适合教学和试跑。
+- `sy new`：生成干净框架，不带 user/note demo。
+- `sy demo`：生成演示项目，保留 user/note demo，适合教学和试跑。
 
 日常业务项目推荐使用 `new`。
 
@@ -139,7 +139,7 @@ Go 1.17+ 推荐 `go install ...@latest` 安装命令行工具，`go get` 用来�
 这是团队正式使用时最常见的方式。
 
 ```bash
-bw-cli new my-service \
+sy new my-service \
   --module github.com/acme/my-service \
   --tidy
 ```
@@ -153,7 +153,7 @@ bw-cli new my-service \
 不传 `--repo` 和 `--branch` 时，默认使用：
 
 ```text
-repo   https://github.com/BwCloudWeGo/bw-cli.git
+repo   https://github.com/ycf-0424/sy.git
 branch main
 ```
 
@@ -175,7 +175,7 @@ my-service
 干净项目不会包含：
 
 ```text
-cmd/bw-cli
+cmd/sy
 cmd/user
 cmd/note
 internal/user
@@ -191,7 +191,7 @@ api/gen/note
 如果要学习完整调用链，使用 `demo` 命令：
 
 ```bash
-bw-cli demo demo-service \
+sy demo demo-service \
   --module github.com/acme/demo-service \
   --tidy
 ```
@@ -211,11 +211,11 @@ gateway -> user/note gRPC client
 适合你正在开发或调试脚手架时使用。
 
 ```bash
-git clone https://github.com/BwCloudWeGo/bw-cli.git
-cd bw-cli
-go install ./cmd/bw-cli
+git clone https://github.com/ycf-0424/sy.git
+cd sy
+go install ./cmd/sy
 
-bw-cli new ../my-service \
+sy new ../my-service \
   --module github.com/acme/my-service \
   --source . \
   --tidy
@@ -230,13 +230,13 @@ bw-cli new ../my-service \
 从本地源码生成演示项目：
 
 ```bash
-bw-cli demo ../demo-service \
+sy demo ../demo-service \
   --module github.com/acme/demo-service \
   --source . \
   --tidy
 ```
 
-### 4.4 bw-cli 生成时做了什么
+### 4.4 sy 生成时做了什么
 
 生成过程包含：
 
@@ -245,7 +245,7 @@ bw-cli demo ../demo-service \
 3. 替换 `go.mod` 和源码中的 module 路径。
 4. 跳过已生成的 `*.pb.go`，避免破坏 protobuf 原始描述符。
 5. 替换 `.proto` 文件中的 `go_package`，后续可通过 `make proto` 重新生成代码。
-6. 移除脚手架自身 CLI 代码，生成项目不会继续携带 `cmd/bw-cli` 和 `pkg/scaffold`。
+6. 移除脚手架自身 CLI 代码，生成项目不会继续携带 `cmd/sy` 和 `pkg/scaffold`。
 7. `new` 会移除 user/note 示例业务；`demo` 会保留示例业务。
 8. 重写生成项目内的 README、usage、architecture、toolkit、mongodb 文档，避免出现已被移除的 CLI 或示例目录说明。
 9. 如果指定 `--tidy`，自动执行 `go mod tidy`。
@@ -329,7 +329,7 @@ grpc:
   host: 0.0.0.0
 ```
 
-干净项目默认不创建具体业务服务端口。执行 `bw-cli service <name>` 后，命令会自动在 `configs/config.yaml` 中追加：
+干净项目默认不创建具体业务服务端口。执行 `sy service <name>` 后，命令会自动在 `configs/config.yaml` 中追加：
 
 ```yaml
 services:
@@ -417,7 +417,7 @@ mongodb:
   username: ""
   password: ""
   database: xiaolanshu
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10
@@ -653,7 +653,7 @@ token, err := middleware.GenerateToken(appCfg.Middleware.JWT, middleware.JWTClai
 
 ## 7. 启动服务
 
-如果是 `bw-cli new` 生成的干净项目，默认只有 gateway 入口：
+如果是 `sy new` 生成的干净项目，默认只有 gateway 入口：
 
 ```bash
 make run-gateway
@@ -679,7 +679,7 @@ make run-gateway
 0.0.0.0:8080
 ```
 
-如果是 `bw-cli demo` 生成的演示项目，建议开三个终端。
+如果是 `sy demo` 生成的演示项目，建议开三个终端。
 
 ### 7.1 演示项目：启动 user-service
 
@@ -754,7 +754,7 @@ HTTP/1.1 200 OK
 
 ### 8.2 演示项目：注册用户
 
-以下接口只存在于 `bw-cli demo` 生成的演示项目，`bw-cli new` 生成的干净项目不会携带这些业务 demo。
+以下接口只存在于 `sy demo` 生成的演示项目，`sy new` 生成的干净项目不会携带这些业务 demo。
 
 ```bash
 curl -i -X POST http://localhost:8080/api/v1/users/register \
@@ -890,13 +890,13 @@ internal/comment/handler    # gRPC server
 假设新增 `comment-service`，进入项目根目录执行：
 
 ```bash
-bw-cli service comment --tidy
+sy service comment --tidy
 ```
 
 命令会自动读取当前项目的 `go.mod`，生成完整 CRUD 服务并执行 `make proto`。不传 `--port` 时会根据 `configs/config.yaml` 中已有服务端口自动递增，需要指定端口时使用：
 
 ```bash
-bw-cli service comment --port 9103 --tidy
+sy service comment --port 9103 --tidy
 ```
 
 生成后命令会自动追加 `configs/config.yaml`：
@@ -933,7 +933,7 @@ make run-comment
 
 ### 10.1 生成后已经具备什么
 
-`bw-cli service` 生成的是一条可编译、可启动、可继续扩展的基础 CRUD 调用链。用户可以直接基于生成代码开发业务，不需要先补空文件。
+`sy service` 生成的是一条可编译、可启动、可继续扩展的基础 CRUD 调用链。用户可以直接基于生成代码开发业务，不需要先补空文件。
 
 默认已经包含：
 
@@ -1083,7 +1083,7 @@ svc := commentservice.NewService(repo, log)
 
 ### 10.7 gateway 层：HTTP 调用已经接好
 
-`bw-cli service comment` 会自动生成：
+`sy service comment` 会自动生成：
 
 ```text
 internal/gateway/handler/comment_handler.go
@@ -1129,21 +1129,21 @@ make run-gateway
 如果脚手架仓库地址是：
 
 ```text
-github.com/BwCloudWeGo/bw-cli
+github.com/ycf-0424/sy
 ```
 
 其他项目可以直接引入公共组件：
 
 ```bash
-go get github.com/BwCloudWeGo/bw-cli/pkg/logger
-go get github.com/BwCloudWeGo/bw-cli/pkg/mysqlx
-go get github.com/BwCloudWeGo/bw-cli/pkg/postgresx
-go get github.com/BwCloudWeGo/bw-cli/pkg/mongox
-go get github.com/BwCloudWeGo/bw-cli/pkg/redisx
-go get github.com/BwCloudWeGo/bw-cli/pkg/esx
-go get github.com/BwCloudWeGo/bw-cli/pkg/kafkax
-go get github.com/BwCloudWeGo/bw-cli/pkg/middleware
-go get github.com/BwCloudWeGo/bw-cli/pkg/filex
+go get github.com/ycf-0424/sy/pkg/logger
+go get github.com/ycf-0424/sy/pkg/mysqlx
+go get github.com/ycf-0424/sy/pkg/postgresx
+go get github.com/ycf-0424/sy/pkg/mongox
+go get github.com/ycf-0424/sy/pkg/redisx
+go get github.com/ycf-0424/sy/pkg/esx
+go get github.com/ycf-0424/sy/pkg/kafkax
+go get github.com/ycf-0424/sy/pkg/middleware
+go get github.com/ycf-0424/sy/pkg/filex
 ```
 
 示例：
@@ -1152,7 +1152,7 @@ go get github.com/BwCloudWeGo/bw-cli/pkg/filex
 package main
 
 import (
-    "github.com/BwCloudWeGo/bw-cli/pkg/mysqlx"
+    "github.com/ycf-0424/sy/pkg/mysqlx"
 )
 
 func main() {
@@ -1180,7 +1180,7 @@ github.com/your-org/go-kit/redisx
 
 ## 12. 常见问题
 
-### 12.1 bw-cli: command not found
+### 12.1 sy: command not found
 
 确认 Go bin 目录在 `PATH` 中：
 
@@ -1207,12 +1207,12 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 正确形式：
 
 ```bash
-go install github.com/BwCloudWeGo/bw-cli/cmd/bw-cli@latest
+go install github.com/ycf-0424/sy/cmd/sy@latest
 ```
 
 ### 12.3 生成项目后 protobuf panic
 
-正常情况下不会出现。`bw-cli` 会跳过 `*.pb.go` 的 module 替换，并改写 `.proto` 的 `go_package`。如果你手动替换过生成文件，执行：
+正常情况下不会出现。`sy` 会跳过 `*.pb.go` 的 module 替换，并改写 `.proto` 的 `go_package`。如果你手动替换过生成文件，执行：
 
 ```bash
 make proto
@@ -1223,7 +1223,7 @@ make test
 
 ### 12.4 演示项目 gateway 调用 user/note 失败
 
-这个问题只适用于 `bw-cli demo` 生成的演示项目。`bw-cli new` 生成的干净项目默认没有 user/note 服务。
+这个问题只适用于 `sy demo` 生成的演示项目。`sy new` 生成的干净项目默认没有 user/note 服务。
 
 检查三个进程是否都启动：
 

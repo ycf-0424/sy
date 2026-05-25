@@ -6,11 +6,11 @@ import (
 
 	"go.uber.org/zap"
 
-	notev1 "github.com/BwCloudWeGo/bw-cli/api/gen/note/v1"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/model"
-	"github.com/BwCloudWeGo/bw-cli/internal/note/service"
-	apperrors "github.com/BwCloudWeGo/bw-cli/pkg/errors"
+	notev1 "github.com/ycf-0424/sy/api/gen/note/v1"
+	"github.com/ycf-0424/sy/internal/note/dto"
+	"github.com/ycf-0424/sy/internal/note/model"
+	"github.com/ycf-0424/sy/internal/note/service"
+	apperrors "github.com/ycf-0424/sy/pkg/errors"
 )
 
 // Server adapts note gRPC requests to note service use cases.

@@ -21,7 +21,7 @@ var legacyServiceTargetFallbackPattern = regexp.MustCompile(`cfg\.ServiceTarget\
 var gatewayClientDialPattern = regexp.MustCompile(`(?m)^\t([A-Za-z]\w*)Conn, err := grpc\.Dial`)
 var gatewayClientConnsPattern = regexp.MustCompile(`conns:\s+\[\]\*grpc\.ClientConn\{([^}]*)\}`)
 
-// ServiceOptions controls bw-cli service generation inside an existing project.
+// ServiceOptions controls sy service generation inside an existing project.
 type ServiceOptions struct {
 	RootDir           string
 	Name              string
@@ -46,7 +46,7 @@ type serviceTemplateData struct {
 	TableName    string
 }
 
-// AddService creates a complete gRPC service skeleton in an existing bw-cli project.
+// AddService creates a complete gRPC service skeleton in an existing sy project.
 func AddService(opts ServiceOptions) error {
 	root, err := serviceRoot(opts.RootDir)
 	if err != nil {
@@ -1741,7 +1741,7 @@ const serviceDocTemplate = `# {{ .Pascal }} 服务开发说明
 本服务由以下命令生成：
 
 ~~~bash
-bw-cli service {{ .InputName }} --port {{ .Port }}
+sy service {{ .InputName }} --port {{ .Port }}
 ~~~
 
 ## 目录结构

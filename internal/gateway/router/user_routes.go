@@ -3,8 +3,8 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/gateway/handler"
-	"github.com/BwCloudWeGo/bw-cli/pkg/middleware"
+	"github.com/ycf-0424/sy/internal/gateway/handler"
+	"github.com/ycf-0424/sy/pkg/middleware"
 )
 
 // registerUserRoutes registers /api/v1/users endpoints in one business-specific file.

@@ -1,6 +1,6 @@
 # MongoDB 从 0 到 1 教学教程
 
-这份文档用于教学，不只是告诉你“配置什么参数”，而是按真实学习路径带你从零开始理解 MongoDB，并把它接入 `bw-cli` 生成的 Go 微服务项目。
+这份文档用于教学，不只是告诉你“配置什么参数”，而是按真实学习路径带你从零开始理解 MongoDB，并把它接入 `sy` 生成的 Go 微服务项目。
 
 如果你已经了解 MongoDB，只想看脚手架项目里如何调用 `pkg/mongox`、如何在 note/order/audit 等不同服务中落地，请直接看 [MongoDB 调用示例全流程](mongo-call-examples.md)。
 
@@ -104,27 +104,27 @@ go version
 go1.25+
 ```
 
-### 3.2 检查 bw-cli 项目
+### 3.2 检查 sy 项目
 
 如果你还没有生成项目，先安装脚手架命令：
 
 ```bash
-go install github.com/BwCloudWeGo/bw-cli/cmd/bw-cli@latest
+go install github.com/ycf-0424/sy/cmd/sy@latest
 ```
 
 生成一个教学项目：
 
 ```bash
-bw-cli new test_cli \
-  --module github.com/BwCloudWeGo/test_cli \
+sy new test_cli \
+  --module github.com/ycf-0424/test_cli \
   --tidy
 ```
 
 这会生成一个不带 user/note demo 的干净项目。若你想基于演示项目学习完整 user/note 调用链，可以改用：
 
 ```bash
-bw-cli demo test_cli_demo \
-  --module github.com/BwCloudWeGo/test_cli_demo \
+sy demo test_cli_demo \
+  --module github.com/ycf-0424/test_cli_demo \
   --tidy
 ```
 
@@ -144,7 +144,7 @@ mongodb:
   username: ""
   password: ""
   database: xiaolanshu
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10
@@ -368,7 +368,7 @@ mongodb:
   username: ""
   password: ""
   database: xiaolanshu
-  app_name: bw-cli
+  app_name: sy
   min_pool_size: 0
   max_pool_size: 100
   connect_timeout_seconds: 10
@@ -482,8 +482,8 @@ import (
     "go.mongodb.org/mongo-driver/v2/mongo"
     "go.uber.org/zap"
 
-    "github.com/BwCloudWeGo/bw-cli/pkg/config"
-    "github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+    "github.com/ycf-0424/sy/pkg/config"
+    "github.com/ycf-0424/sy/pkg/mongox"
 )
 ```
 
@@ -632,8 +632,8 @@ import (
     "go.mongodb.org/mongo-driver/v2/mongo"
     "go.mongodb.org/mongo-driver/v2/mongo/options"
 
-    "github.com/BwCloudWeGo/bw-cli/internal/note/model"
-    "github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+    "github.com/ycf-0424/sy/internal/note/model"
+    "github.com/ycf-0424/sy/pkg/mongox"
 )
 
 type noteDocumentRecord struct {
@@ -992,7 +992,7 @@ import (
     "github.com/stretchr/testify/require"
     "go.uber.org/zap"
 
-    "github.com/BwCloudWeGo/bw-cli/pkg/config"
+    "github.com/ycf-0424/sy/pkg/config"
 )
 
 func TestRunMongoCollectionExampleUsesCurrentConfig(t *testing.T) {

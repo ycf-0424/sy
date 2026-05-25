@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package order.v1;
 
-option go_package = "github.com/BwCloudWeGo/bw-cli/api/gen/order/v1;orderv1";
+option go_package = "github.com/ycf-0424/sy/api/gen/order/v1;orderv1";
 
 // OrderService is the gRPC boundary for the order business service.
 // The default CRUD contract is ready to call. Extend messages and RPCs as business grows.

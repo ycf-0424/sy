@@ -7,9 +7,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/user/dto"
-	"github.com/BwCloudWeGo/bw-cli/internal/user/model"
-	"github.com/BwCloudWeGo/bw-cli/internal/user/service"
+	"github.com/ycf-0424/sy/internal/user/dto"
+	"github.com/ycf-0424/sy/internal/user/model"
+	"github.com/ycf-0424/sy/internal/user/service"
 )
 
 type memoryUserRepo struct {

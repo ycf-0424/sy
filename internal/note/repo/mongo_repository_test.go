@@ -8,8 +8,8 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/note/model"
-	"github.com/BwCloudWeGo/bw-cli/pkg/mongox"
+	"github.com/ycf-0424/sy/internal/note/model"
+	"github.com/ycf-0424/sy/pkg/mongox"
 )
 
 type fakeNoteDocumentStore struct {

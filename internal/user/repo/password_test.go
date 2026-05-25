@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/BwCloudWeGo/bw-cli/internal/user/repo"
+	"github.com/ycf-0424/sy/internal/user/repo"
 )
 
 func TestSHA256HasherUsesPerPasswordSalt(t *testing.T) {
